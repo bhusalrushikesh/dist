@@ -1,250 +1,204 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<script language="javascript" type="text/javascript" src="script.js"></script>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Car Rental System - Manage Cars, Customers and Bookings">
+  <meta name="keywords" content="Car, Rental, Booking, System">
   <title>Car Rental System</title>
-  <!-- Tell the browser to be responsive to screen width -->
-  <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
-  <!-- Bootstrap 3.3.7 -->
-  <link rel="stylesheet" href="bower_components/bootstrap/dist/css/bootstrap.min.css">
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="bower_components/font-awesome/css/font-awesome.min.css">
-  <!-- Ionicons -->
-  <link rel="stylesheet" href="bower_components/Ionicons/css/ionicons.min.css">
-  <!-- DataTables -->
-  <link rel="stylesheet" href="bower_components/datatables.net-bs/css/dataTables.bootstrap.min.css">
-  <!-- Theme style -->
-  <link rel="stylesheet" href="dist/css/AdminLTE.min.css">
-  
-  <link rel="stylesheet" href="dist/css/skins/_all-skins.min.css">
 
-  
-  <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+  <!-- DataTables -->
+  <link href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+  <link href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css" rel="stylesheet">
+  <link href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" rel="stylesheet">
+
+  <!-- AdminLTE 4 (lightweight theme) -->
+  <link href="https://cdn.jsdelivr.net/npm/admin-lte@4.0.0/dist/css/adminlte.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Source Sans Pro', sans-serif;
+    }
+    .table thead th {
+      background-color: #c5c5c5;
+    }
+  </style>
 </head>
-<body class="hold-transition skin-blue sidebar-mini">
+<body class="hold-transition layout-fixed sidebar-mini">
 <div class="wrapper">
 
-  <header class="main-header">
-    <!-- Logo -->
-    <a href="carreview.php" class="logo">
-      <!-- mini logo for sidebar mini 50x50 pixels -->
-      <span class="logo-mini"><b><i class="fa fa-cab"></i></b></span>
-      <!-- logo for regular state and mobile devices -->
-      <span class="logo-lg"><b><i class="fa fa-cab"></i> Car</b>Rental</span>
+  <!-- Navbar -->
+  <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+    <ul class="navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link" data-widget="pushmenu" href="#"><i class="fas fa-bars"></i></a>
+      </li>
+      <li class="nav-item d-none d-sm-inline-block">
+        <a href="#" class="nav-link">Home</a>
+      </li>
+    </ul>
+    <ul class="navbar-nav ms-auto">
+      <li class="nav-item dropdown">
+        <a class="nav-link" data-bs-toggle="dropdown" href="#">
+          <img src="dist/img/avatar5.png" alt="User Avatar" class="img-size-32 img-circle me-2">
+          Agency Name
+        </a>
+        <div class="dropdown-menu dropdown-menu-end">
+          <div class="dropdown-item text-center">
+            <img src="dist/img/avatar5.png" class="img-circle mb-2" width="80" alt="User avatar">
+            <p>Agency Name<br><small>Member since Nov 2022</small></p>
+          </div>
+          <div class="dropdown-divider"></div>
+          <a href="index.php" class="dropdown-item dropdown-footer btn btn-danger">
+            <i class="fa fa-sign-out-alt"></i> Log Out
+          </a>
+        </div>
+      </li>
+    </ul>
+  </nav>
+  <!-- /.navbar -->
+
+  <!-- Sidebar -->
+  <aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <a href="carreview.php" class="brand-link">
+      <i class="fa fa-cab"></i>
+      <span class="brand-text fw-bold">CarRental</span>
     </a>
-    <!-- Header Navbar: style can be found in header.less -->
-    <nav class="navbar navbar-static-top">
-      <!-- Sidebar toggle button-->
-      <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button">
-        <span class="sr-only">Toggle navigation</span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-      </a>
 
-      <div class="navbar-custom-menu">
-        <ul class="nav navbar-nav">
-          <li class="dropdown user user-menu">
-            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
-              <img src="dist/img/avatar5.png" class="user-image" alt="User Image">
-              <span class="hidden-xs">Agency Name</span>
+    <div class="sidebar">
+      <div class="user-panel d-flex mt-3 pb-3 mb-3 border-bottom">
+        <div class="image">
+          <img src="dist/img/avatar5.png" class="img-circle elevation-2" alt="User Avatar">
+        </div>
+        <div class="info">
+          <a href="#" class="d-block">Agency Name</a>
+        </div>
+      </div>
+
+      <nav>
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview">
+          <li class="nav-header">Navigation</li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              <i class="fa fa-laptop nav-icon"></i>
+              <p>Encoding<i class="fas fa-angle-left right"></i></p>
             </a>
-            <ul class="dropdown-menu">
-              <!-- User image -->
-              <li class="user-header">
-                <img src="dist/img/avatar5.png" class="img-circle" alt="User Image">
-
-                <p>
-                Agency Name
-                  <small>Member since Nov. 2022</small>
-                </p>
-              </li>
-              <li class="user-footer">
-                <div class="pull-center">
-              <a class="btn btn-danger" style="width: 100%" href="index.php"><i class="fa fa-spinner fa-spin"></i> Log out</a>                
-            </div>
-              </li>
+            <ul class="nav nav-treeview">
+              <li class="nav-item"><a href="#" class="nav-link"><i class="far fa-circle nav-icon"></i> Car</a></li>
+              <li class="nav-item"><a href="#" class="nav-link"><i class="far fa-circle nav-icon"></i> Customer</a></li>
             </ul>
           </li>
-          <!-- Control Sidebar Toggle Button -->
+          <li class="nav-item">
+            <a href="#" class="nav-link"><i class="fa fa-cab nav-icon"></i><p>Rental</p></a>
+          </li>
         </ul>
-      </div>
-    </nav>
-  </header>
-  <!-- Left side column. contains the logo and sidebar -->
-  <aside class="main-sidebar">
-    <!-- sidebar: style can be found in sidebar.less -->
-    <section class="sidebar">
-      <!-- Sidebar user panel -->
-      <div class="user-panel">
-        <div class="pull-left image">
-          <img src="dist/img/avatar5.png" class="img-circle" alt="User Image">
-        </div>
-        <div class="pull-left info">
-          <p>Agency Name</p>
-          <a id="here" href="#"><i class="fa fa-circle text-success"></i> Agency</a>
-        </div>
-      </div> 
-      <!-- sidebar menu: : style can be found in sidebar.less -->
-      <ul class="sidebar-menu" data-widget="tree">
-        <li class="header">Navigation Forms</li>
-        <li class="treeview">
-          <a href="#">
-            <i class="fa fa-laptop"></i>
-            <span>Encoding</span>
-            <span class="pull-right-container">
-              <i class="fa fa-angle-left pull-right"></i>
-            </span>
-          </a>
-          <ul class="treeview-menu">
-            <li><a href=""><i class="fa fa-circle-o"></i> Car</a></li>
-            <li><a href=""><i class="fa fa-circle-o"></i> Costumer</a></li>
-          </ul>
-        </li>
-
-        <li>
-            <a href="#">
-              <i class="fa fa-cab"></i> <span>Rental</span>
-            </a>
-        </li>
-      </ul>
-    </section>
-    <!-- /.sidebar -->
+      </nav>
+    </div>
   </aside>
+  <!-- /.sidebar -->
 
-  <!-- Content Wrapper. Contains page content -->
-  <div class="content-wrapper">
-    <!-- Content Header (Page header) -->
-    <section class="content-header">
-      <h1 align="center">
-        <i class="fa fa-keyboard-o"></i> Car Rental Service
-        <small></small>
-      </h1>
+  <!-- Content Wrapper -->
+  <div class="content-wrapper p-3">
+    <section class="content-header text-center mb-3">
+      <h1><i class="fa fa-keyboard"></i> Car Rental Service</h1>
     </section>
 
-    <!-- Main content -->
     <section class="content">
-      <div class="row">
-        <div class="col-xs-12">
-          <div class="box">
-            <div class="box-header">
-              <h3 class="box-title"><i class="fa fa-cab"></i> Add New Car</h3><a href="addCar.php"><button type="button" class="btn btn-success btn-sm" style="margin-left: 2%" >
-               <i class="fa fa-plus"></i> Add Car
-              </button></a>
-              
-            </div>
-            <div class="box-header">
-            <h3 class="box-title" >Recently Booked Car</h3>
-            <div>
-            <!-- /.box-header -->
-            <div class="box-body">
-              <table id="example1" class="table table-bordered table-striped">
-                <thead>
-                <tr style="background-color: #c5c5c5;">
-                  <th>Name</th>
-                  
-                  <th>Model</th>
-                  
-                  <th>Capacity</th>
-                  <th>Plate Number</th>
-                  <th>Rate</th>
-                  <th>Customer</th>
-                  <th>Contact</th>
-                  <th>Status</th>
-                  <th style="width: 7.8%"> </th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr>
-                  <td>Tata</td>
-                  
-                  <td>Safari</td>
-                  
-                  <td>7 setters</td>
-                  <td>MH14DC1111</td>
-                  <td align="center"><span class="btn btn-info btn-xs">500</span></td>
-                  <td>Jericho</td>
-                  <td>899-999-8888</td>
-                  <td align="center"><a class="btn btn-primary btn-xs">Confirmed</a></td>
-                  </tr>
-                <tr>
-                  <td>Mahindra</td>
-                  
-                  <td>Thar</td>
-                  
-                  <td>5 setters</td>
-                  <td>MH14FF0987</td>
-                  <td align="center"><span class="btn btn-info btn-xs">300</span></td>
-                  <td>Rorito</td>
-                  <td>899-000-8888</td>
-                  <td align="center"><a class="btn btn-primary btn-xs">Pending</a></td>
-                  </tr>
-                </tbody>
-                <tfoot>
-                <tr style="background-color: #c5c5c5;">
-                  <th> Name</th>
-                  
-                  <th>Model</th>
-                  
-                  <th>Capacity</th>
-                  <th>Plate Number</th>
-                  <th>Rate</th>
-                  <th>Customer</th>
-                  <th>Contact</th>
-                  <th>Status</th>
-                  <th style="width: 7.8%"> </th>
-                </tr>
-                </tfoot>
-              </table>
-         </div>
-            <!-- /.box-body -->
-          </div>
-          <!-- /.box -->
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h3><i class="fa fa-car"></i> Recently Booked Cars</h3>
+          <a href="addCar.php" class="btn btn-success btn-sm">
+            <i class="fa fa-plus"></i> Add Car
+          </a>
         </div>
-        <!-- /.col -->
+        <div class="card-body">
+          <table id="carTable" class="table table-striped table-bordered nowrap" style="width:100%">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Model</th>
+                <th>Capacity</th>
+                <th>Plate Number</th>
+                <th>Rate</th>
+                <th>Customer</th>
+                <th>Contact</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Tata</td>
+                <td>Safari</td>
+                <td>7 Seater</td>
+                <td>MH14DC1111</td>
+                <td><span class="badge bg-info">500</span></td>
+                <td>Jericho</td>
+                <td>899-999-8888</td>
+                <td><span class="badge bg-success">Confirmed</span></td>
+              </tr>
+              <tr>
+                <td>Mahindra</td>
+                <td>Thar</td>
+                <td>5 Seater</td>
+                <td>MH14FF0987</td>
+                <td><span class="badge bg-info">300</span></td>
+                <td>Rorito</td>
+                <td>899-000-8888</td>
+                <td><span class="badge bg-warning">Pending</span></td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th>Name</th>
+                <th>Model</th>
+                <th>Capacity</th>
+                <th>Plate Number</th>
+                <th>Rate</th>
+                <th>Customer</th>
+                <th>Contact</th>
+                <th>Status</th>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
       </div>
-      <!-- /.row -->
     </section>
-    <!-- /.content -->
   </div>
-  <!-- /.content-wrapper -->
-  
-
-  
-  <div class="control-sidebar-bg"></div>
 </div>
 
-<script src="bower_components/jquery/dist/jquery.min.js"></script>
-<!-- Bootstrap 3.3.7 -->
-<script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/admin-lte@4.0.0/dist/js/adminlte.min.js"></script>
+
 <!-- DataTables -->
-<script src="bower_components/datatables.net/js/jquery.dataTables.min.js"></script>
-<script src="bower_components/datatables.net-bs/js/dataTables.bootstrap.min.js"></script>
-<!-- SlimScroll -->
-<script src="bower_components/jquery-slimscroll/jquery.slimscroll.min.js"></script>
-<!-- FastClick -->
-<script src="bower_components/fastclick/lib/fastclick.js"></script>
-<!-- AdminLTE App -->
-<script src="dist/js/adminlte.min.js"></script>
-<!-- AdminLTE for demo purposes -->
-<script src="dist/js/demo.js"></script>
-<!-- page script -->
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+<script src="https://cdn.datatables.net/responsive/2.5.0/js/responsive.bootstrap5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.bootstrap5.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.print.min.js"></script>
+
 <script>
-  $(function () {
-    $('#example1').DataTable()
-    $('#example2').DataTable({
-      'paging'      : true,
-      'lengthChange': false,
-      'searching'   : false,
-      'ordering'    : true,
-      'info'        : true,
-      'autoWidth'   : false
-    })
-  })
+  $(document).ready(function() {
+    $('#carTable').DataTable({
+      responsive: true,
+      dom: 'Bfrtip',
+      buttons: ['copy', 'csv', 'excel', 'pdf', 'print']
+    });
+  });
 </script>
 </body>
 </html>
